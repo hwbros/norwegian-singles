@@ -1,0 +1,15 @@
+# Render Blueprint
+services:
+  - type: web
+    name: norwegian-singles
+    env: node
+    region: singapore  # 한국에서 가까운 리전
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
